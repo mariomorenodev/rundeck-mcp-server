@@ -1,6 +1,6 @@
 {
   "name": "rundeck-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The most comprehensive MCP server for Rundeck — manage jobs, executions, projects, nodes, and more from any MCP client",
   "type": "module",
   "main": "dist/index.js",

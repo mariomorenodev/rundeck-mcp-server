@@ -1,6 +1,6 @@
 {
   "name": "rundeck-mcp-server",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "mcpName": "io.github.mariomorenodev/rundeck-mcp-server",
   "description": "The most comprehensive MCP server for Rundeck — manage jobs, executions, projects, nodes, and more from any MCP client",
   "type": "module",

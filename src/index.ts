@@ -6,6 +6,14 @@ import { loadConfig } from "./utils/config.js";
 import { RundeckClient } from "./client/rundeck-client.js";
 import { registerAllTools } from "./tools/index.js";
 
+process.on("uncaughtException", (error) => {
+  console.error("Uncaught exception (kept alive):", error.message);
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled rejection (kept alive):", reason);
+});
+
 const config = loadConfig();
 const client = new RundeckClient(config);
 
@@ -24,6 +32,10 @@ const server = new McpServer(
       "available projects, then rundeck_list_jobs to find jobs within a project.",
   }
 );
+
+server.server.onerror = (error) => {
+  console.error("MCP server error (kept alive):", error.message);
+};
 
 registerAllTools(server, client);
 
